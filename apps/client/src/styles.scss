@@ -1,0 +1,108 @@
+@use '@angular/material' as mat;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@property --tension { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+html {
+  color-scheme: dark;
+  @include mat.theme((
+    color: (theme-type: dark, primary: mat.$violet-palette, tertiary: mat.$orange-palette),
+    typography: (plain-family: 'Manrope, system-ui, sans-serif', brand-family: 'Manrope, system-ui, sans-serif'),
+    density: 0,
+  ));
+}
+
+:root {
+  --calm: #3b6cff;
+  --alarm: #ff5a1f;
+  --tension: 0;
+  transition: --tension 1.4s ease;
+  --bg: color-mix(in srgb, #1b0b11, var(--alarm) calc(var(--tension) * 12%));
+  --plate: color-mix(in srgb, #351f27, var(--alarm) calc(var(--tension) * 22%));
+  --pulse: color-mix(in srgb, #68525c, var(--alarm) calc(var(--tension) * 100%));
+  --ink: #c4bfac;
+
+  --mat-sys-surface: var(--plate);
+  --mat-sys-on-surface: var(--ink);
+  --mat-sys-primary: var(--pulse);
+  --mat-sys-on-primary: var(--ink);
+  --mat-sys-surface-container: var(--plate);
+
+  --mat-button-filled-container-color: var(--pulse);
+  --mat-button-filled-label-text-color: var(--ink);
+
+  --mat-button-toggle-background-color: transparent;
+  --mat-button-toggle-text-color: var(--ink);
+  --mat-button-toggle-selected-state-background-color: var(--pulse);
+  --mat-button-toggle-selected-state-text-color: #f1e9d2;
+  --mat-button-toggle-divider-color: rgba(104, 82, 92, 0.6);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(104, 82, 92, 0.45), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(104, 82, 92, 0.3), transparent 50%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+.plate, .mat-mdc-card, .mat-mdc-form-field-flex, .mat-button-toggle-group {
+  background: var(--plate);
+  border: 1px solid rgba(104, 82, 92, 0.6);
+  box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.5), inset -3px -3px 8px rgba(104, 82, 92, 0.3);
+  border-radius: 18px;
+}
+.mat-button-toggle-group { overflow: hidden; }
+
+.mat-mdc-unelevated-button.mat-mdc-button-base {
+  background-color: var(--pulse);
+  color: #f1e9d2;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: filter 0.15s;
+}
+.mat-mdc-unelevated-button.mat-mdc-button-base:hover:not(:disabled) { filter: brightness(1.2); }
+.mat-mdc-unelevated-button.mat-mdc-button-base:disabled { opacity: 0.5; }
+
+.plate h1, .plate h2 {
+  border-left: 3px solid var(--pulse);
+  padding-left: 0.65rem;
+}
+
+.selected-row { background: rgba(104, 82, 92, 0.5); }
+
+.mat-button-toggle .mat-button-toggle-label-content { padding: 0 12px; white-space: nowrap; }
+
+.yq-map { isolation: isolate; background: #1b0b11; }
+.yq-map.picking { cursor: crosshair !important; }
+.yq-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.92) saturate(0.55); }
+.yq-map::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 450;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(104, 82, 92, 0.45) 1.2px, transparent 1.6px);
+  background-size: 26px 26px;
+}
+.yq-map .leaflet-bar a, .yq-map .leaflet-bar a:hover {
+  background: var(--plate);
+  color: var(--ink);
+  border-bottom-color: rgba(104, 82, 92, 0.6);
+}
+.yq-map .leaflet-bar a:hover { background: var(--pulse); }
+.yq-map .leaflet-control-attribution { background: rgba(27, 11, 17, 0.75); color: rgba(196, 191, 172, 0.7); }
+.yq-map .leaflet-control-attribution a { color: var(--ink); }
+.home-map .leaflet-top.leaflet-left { margin-left: 340px; }
+@media (max-width: 1023px) { .home-map .leaflet-top.leaflet-left { margin-left: 0; } }
+
+input[type='range'] { accent-color: var(--pulse); }
+select, input[type='number'], input[type='search'] { color: var(--ink); }
+input::placeholder { color: rgba(196, 191, 172, 0.55); }
+
+@media (prefers-reduced-motion: reduce) { :root { transition: none; } }

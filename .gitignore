@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.angular/
+out-tsc/
+apps/server/target/
+apps/server/project/target/
+apps/server/media/
